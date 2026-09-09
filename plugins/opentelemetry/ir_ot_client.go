@@ -201,7 +201,7 @@ func (handler *{{$receiver}}) {{$f.Name -}} ({{ArgVarsAndTypes $f "ctx context.C
 	{{if $genSpans}}
 	tp, _ := handler.CollClient.GetTracerProvider(ctx)
 	tr := tp.Tracer("{{$service}}")
-	ctx, span = tr.Start(ctx, "{{$basename}}Client_{{$f.Name}}")
+	ctx, span = tr.Start(ctx, "{{$basename}}Client_{{$f.Name}}", trace.WithSpanKind(trace.SpanKindClient))
 	defer span.End()
 	{{end}}
 	trace_ctx, _ := span.SpanContext().MarshalJSON()
