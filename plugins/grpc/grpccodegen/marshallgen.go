@@ -204,7 +204,7 @@ func (f *gRPCField) Unmarshall(imports *gogen.Imports, obj string) (string, erro
 	}`, obj, f.Name, imports.NameOf(f.SrcType), strings.Title(f.Name), obj, f.Name), nil
 				}
 			case *gocode.BasicType:
-				return fmt.Sprintf("msg.%s = %s%s", strings.Title(f.Name), obj, f.Name), nil
+				return fmt.Sprintf("%s%s = msg.%s", obj, f.Name, strings.Title(f.Name)), nil
 			default:
 				return "", blueprint.Errorf("unsupported map value type %v", t)
 			}
